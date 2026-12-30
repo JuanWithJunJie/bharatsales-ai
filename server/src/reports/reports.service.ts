@@ -23,9 +23,14 @@ type ReportScope =
   | { kind: 'distributor'; distributorId: string }
   | { kind: 'users'; userIds: string[] };
 
-/** One CSV field: quoted when it contains a comma, quote or newline. */
-function csvCell(value: unknown): string {
-  const text = value === undefined || value === null ? '' : String(value);
+/**
+ * One CSV field: quoted when it contains a comma, quote or newline. Text that a spreadsheet would run as a
+ * formula (it starts with =, +, -, @, a tab or a CR) gets a leading apostrophe, because names typed in the
+ * field apps end up in reports that people open in Excel. Plain numbers are left alone.
+ */
+export function csvCell(value: unknown): string {
+  let text = value === undefined || value === null ? '' : String(value);
+  if (typeof value === 'string' && /^[=+\-@\t\r]/.test(text) && !/^[+-]?\d+(\.\d+)?$/.test(text)) text = `'${text}`;
   return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 

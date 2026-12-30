@@ -51,7 +51,8 @@ export function createReportsRouter(deps: { reportsService: ReportsService; audi
   router.post('/schedule', requirePermission(Resource.Reports, Action.Create), validateBody(scheduleReportSchema),
     route((req) => reportsService.scheduleReport(req.user.orgId, req.body)));
 
-  router.get('/schedules', requirePermission(Resource.Reports, Action.Read),
+  // Schedules carry their recipients' email addresses, so only the roles that create them may list them.
+  router.get('/schedules', requirePermission(Resource.Reports, Action.Create),
     route((req) => reportsService.getSchedules(req.user.orgId)));
 
   return router;
