@@ -20,7 +20,7 @@ async function bootstrap() {
     process.exit(1);
   }
 
-  const uri = process.env.MONGODB_URI || 'mongodb://localhost:27017/bharatsales';
+  const uri = process.env.MONGODB_URI || 'mongodb://localhost:27017/bharatsales?directConnection=true';
   await mongoose.connect(uri);
   console.log('Connected to MongoDB:', redactMongoUri(uri));
 

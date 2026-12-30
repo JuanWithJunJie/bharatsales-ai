@@ -124,7 +124,9 @@ pnpm --filter "@bharatsales/server..." --filter "@bharatsales/api-client" build
 
 # 5. Seed demo data. LOCAL ONLY: this deletes the data in the target database.
 #    The seed scripts do not read server/.env; without MONGODB_URI they use
-#    mongodb://localhost:27017/bharatsales.
+#    mongodb://localhost:27017/bharatsales?directConnection=true. The compose
+#    replica set advertises its member as mongo:27017, a name only the compose
+#    network resolves, so host-side tools connect to it directly.
 pnpm --filter @bharatsales/server seed
 
 # 6. Run everything (API, web, field PWA and the Expo dev server)
@@ -256,4 +258,4 @@ A MongoDB connection string was once committed to this repository's git history.
 
 ## License
 
-Proprietary. All rights reserved.
+[MIT](LICENSE)
