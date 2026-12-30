@@ -1,0 +1,24 @@
+{
+  "name": "BharatSales AI",
+  "dockerComposeFile": "compose.yaml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "shutdownAction": "stopCompose",
+  "containerEnv": {
+    "COREPACK_ENABLE_DOWNLOAD_PROMPT": "0",
+    // The in-memory MongoDB of the API tests has Ubuntu builds for both x64 and arm64.
+    "MONGOMS_DISTRO": "ubuntu-22.04"
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "forwardPorts": [6003, 6002, 6001],
+  "portsAttributes": {
+    "6003": { "label": "Web dashboard", "onAutoForward": "openBrowser" },
+    "6002": { "label": "API", "onAutoForward": "silent" },
+    "6001": { "label": "Field PWA", "onAutoForward": "notify" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["dbaeumer.vscode-eslint", "esbenp.prettier-vscode", "mongodb.mongodb-vscode"]
+    }
+  }
+}

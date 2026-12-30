@@ -104,6 +104,14 @@ bharatsales-ai/
 
 ## Quick start (local)
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/rajak73/bharatsales-ai?quickstart=1)
+
+The quickest start is the dev container. Open the repo in GitHub Codespaces (button above), or in VS Code with **Dev Containers: Reopen in Container**. It has Node 22, pnpm and a MongoDB replica set. It installs the dependencies, writes the env files with a fresh `JWT_SECRET` and builds the shared packages. Then run steps 5 and 6 below.
+
+The web apps call the API at `localhost:6002`, so in Codespaces open them from VS Code (desktop), which forwards the ports to `localhost`. A browser-only Codespace can run the API and its tests, but its pages can't reach the API yet.
+
+To set it up on your own machine instead:
+
 **Prerequisites:** Node.js 22 (`.node-version` pins 22.23.1), pnpm 9 (`corepack enable` picks up `pnpm@9.15.9` from `package.json`), and Docker for a local MongoDB. MongoDB Atlas works too.
 
 ```bash
@@ -256,6 +264,12 @@ A MongoDB connection string was once committed to this repository's git history.
 - [Deployment](docs/DEPLOYMENT.md) · [Runbook](docs/RUNBOOK.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md)
 - [UI guide (design system)](client/UI_GUIDE.md) · [Changelog](CHANGELOG.md)
 - Older reports and audits: [docs/archive/](docs/archive/)
+
+## Contributing
+
+Pull requests are welcome. Issues labelled [good first issue](https://github.com/rajak73/bharatsales-ai/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) touch a few files and
+say where to start and how to test; [help wanted](https://github.com/rajak73/bharatsales-ai/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) issues are bigger and come with a
+suggested approach. Comment on one to claim it, then follow [CONTRIBUTING.md](CONTRIBUTING.md). Found a bug or have an idea? Open an issue.
 
 ## License
 
