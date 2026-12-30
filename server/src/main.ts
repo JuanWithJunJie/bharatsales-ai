@@ -20,7 +20,7 @@ async function bootstrap() {
     process.exit(1);
   }
 
-  const uri = env.MONGODB_URI || 'mongodb://localhost:27017/bharatsales';
+  const uri = env.MONGODB_URI || 'mongodb://localhost:27017/bharatsales?directConnection=true';
   await mongoose.connect(uri);
 
   const container = buildContainer(mongoose.connection);

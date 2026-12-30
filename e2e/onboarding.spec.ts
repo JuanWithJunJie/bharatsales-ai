@@ -4,7 +4,7 @@ import { MongoClient } from 'mongodb';
 test.describe('Onboarding Flow UI', () => {
   test.beforeAll(async () => {
     // Reset onboarding state for admin@rajpharma.com so test can run multiple times
-    const uri = process.env.MONGODB_URI || 'mongodb://localhost:27017/bharatsales';
+    const uri = process.env.MONGODB_URI || 'mongodb://localhost:27017/bharatsales?directConnection=true';
     const client = new MongoClient(uri);
     await client.connect();
     const db = client.db();
