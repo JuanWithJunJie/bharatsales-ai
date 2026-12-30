@@ -256,6 +256,12 @@ A MongoDB connection string was once committed to this repository's git history.
 - [UI guide (design system)](client/UI_GUIDE.md) · [Changelog](CHANGELOG.md)
 - Older reports and audits: [docs/archive/](docs/archive/)
 
+## Contributing
+
+Pull requests are welcome. Issues labelled [good first issue](https://github.com/rajak73/bharatsales-ai/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) touch a few files and
+say where to start and how to test; [help wanted](https://github.com/rajak73/bharatsales-ai/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22) issues are bigger and come with a
+suggested approach. Comment on one to claim it, then follow [CONTRIBUTING.md](CONTRIBUTING.md). Found a bug or have an idea? Open an issue.
+
 ## License
 
 [MIT](LICENSE)
