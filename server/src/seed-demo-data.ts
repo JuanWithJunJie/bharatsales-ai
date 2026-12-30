@@ -31,7 +31,7 @@ async function bootstrap() {
     process.exit(1);
   }
 
-  const uri = process.env.MONGODB_URI || 'mongodb://localhost:27017/bharatsales';
+  const uri = process.env.MONGODB_URI || 'mongodb://localhost:27017/bharatsales?directConnection=true';
   const adminEmail = process.env.ADMIN_EMAIL || 'admin@bharatfoods.com';
 
   await mongoose.connect(uri);

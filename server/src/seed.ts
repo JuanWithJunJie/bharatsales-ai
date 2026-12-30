@@ -406,7 +406,7 @@ export async function seedDatabase(db: Db, opts: { quiet?: boolean } = {}) {
 
 async function main() {
   assertSeedAllowed();
-  const uri = process.env.MONGODB_URI || 'mongodb://localhost:27017/bharatsales';
+  const uri = process.env.MONGODB_URI || 'mongodb://localhost:27017/bharatsales?directConnection=true';
   assertSeedTargetAllowed(uri);
   await mongoose.connect(uri);
   console.log('Connected to MongoDB:', redactMongoUri(uri));

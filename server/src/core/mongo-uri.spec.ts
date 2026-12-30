@@ -16,6 +16,7 @@ describe('redactMongoUri', () => {
 describe('isLocalMongoUri', () => {
   it.each([
     'mongodb://localhost:27017/bharatsales',
+    'mongodb://localhost:27017/bharatsales?directConnection=true',
     'mongodb://127.0.0.1:27017/?replicaSet=rs0',
     'mongodb://[::1]:27017/bharatsales',
     'mongodb://mongo:27017/bharatsales?replicaSet=rs0',
